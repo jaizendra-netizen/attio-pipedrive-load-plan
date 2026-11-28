@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>attio-pipedrive-load-plan | OneGTMLab</title>
+<meta name="description" content="Crystal CLI: cost, API calls and time to load N records into Attio or Pipedrive at the published limits on the OneGTMLab comparison page.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">attio-pipedrive-load-plan</h1>
+<p dir="auto">A small Crystal command-line tool for the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/attio-vs-pipedrive">Attio vs Pipedrive</a> in the OneGTMLab tool directory.<br>
+Give it a number of records and seats. It prints, for every plan on the page, the monthly cost, the API calls a load takes and how long they take at the published limits.<br>
+The page was verified on 25 Oct 2026 and read again on 28 Nov 2026; where it is silent the tool prints "not stated".</p>
+<p dir="auto">What the page says, and what the tool does with it:</p>
+<ul dir="auto">
+<li><strong>Attio:</strong> per user a month: Free $0 (up to 3 seats, 50,000 records, 3 objects), Plus $44 monthly or $35 annual (up to 10 seats, 250,000 records, 5 objects), Pro $99 or $79 (unlimited seats, 1,000,000 records, 12 objects). The API allows 100 reads and 25 writes a second and has no batch endpoint, so a 10,000-record load takes about 7 minutes at best. Companies are unique on domain and people on email, and a PUT upsert with <code class="notranslate">matching_attribute</code> updates the existing record, so the tool counts one call a record. The tool flags seats or records above a plan's limit.</li>
+<li><strong>Pipedrive:</strong> per seat a month, from its global US$ price book: Lite $24 monthly or $14 annual, Growth $49 or $39, Premium $79 or $59, Ultimate $99 or $79. There is no unique key on domain or email and no batch create, so the tool counts two calls a record (search, then create or update). Search allows 10 requests per 2 seconds on every plan, and the burst limit per token is 20, 40, 100 and 120 requests per 2 seconds on Lite, Growth, Premium and Ultimate.</li>
+<li><strong>Pipedrive daily budget:</strong> each company gets 30,000 tokens x a plan multiplier (Lite 1, Growth 2, Premium 5, Ultimate 7) x seats a day, shared by every user and integration, reset at midnight server time. The page does not say how many tokens one call costs, so the tool prints "not stated" for days unless you pass <code class="notranslate">--tokens-per-call</code>.</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">crystal run src/cli.cr -- --records 10000 --seats 2
+crystal run src/cli.cr -- --records 80000 --seats 5 --annual --tokens-per-call 10</pre></div>
+<p dir="auto">Prices change; re-read the page before you rely on a figure. Crystal 1.10 or later, standard library only.</p>
+<h2 dir="auto">Install</h2>
+<p dir="auto">Add to <code class="notranslate">shard.yml</code>:</p>
+<div class="highlight highlight-source-yaml" dir="auto"><pre class="notranslate"><span class="pl-ent">dependencies</span>:
+  <span class="pl-ent">attio-pipedrive-load-plan</span>:
+    <span class="pl-ent">github</span>: <span class="pl-s">jaizendra-netizen/attio-pipedrive-load-plan</span></pre></div>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">crystal spec</pre></div>
+<p dir="auto">The record counts and tokens per call in <code class="notranslate">examples/</code> are made up for illustration. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/attio-pipedrive-load-plan">github.com/jaizendra-netizen/attio-pipedrive-load-plan</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

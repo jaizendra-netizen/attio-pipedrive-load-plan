@@ -1,0 +1,10 @@
+{
+  "name": "attio-pipedrive-load-plan",
+  "description": "Crystal CLI: cost, API calls and time to load N records into Attio or Pipedrive at the published limits on the OneGTMLab comparison page.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
