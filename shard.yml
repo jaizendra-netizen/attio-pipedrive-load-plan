@@ -1,0 +1,10 @@
+name: attio-pipedrive-load-plan
+version: 1.0.0
+description: How long and how much to load N records into Attio or Pipedrive through the API, using the published limits on the OneGTMLab comparison page.
+license: MIT
+authors:
+  - Jainendra Ojha <account@onegtmlab.dev>
+crystal: ">= 1.10.0"
+targets:
+  attio-pipedrive-load-plan:
+    main: src/cli.cr
